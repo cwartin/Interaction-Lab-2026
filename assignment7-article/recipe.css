@@ -1,0 +1,138 @@
+/* Recipe page. The header, logo and phone header come from style.css. 1rem = 10 Figma pixels. */
+@font-face { font-family: "NType 82"; src: url(fonts/NType82-Regular.otf); }
+
+.logo { height: 61.2rem; }
+.recipe {
+  position: relative;
+  z-index: 0;
+  height: 277.5rem;
+  overflow: hidden;
+  background: radial-gradient(50% 50%, #ff6ac6 20.2%, #54ffa4);
+}
+.recipe * { letter-spacing: -0.02em; }
+.recipe h1, .recipe h2, .recipe h3, .recipe p, .recipe ul { margin: 0; padding: 0; list-style: none; font-weight: 500; }
+.photo { z-index: -1; }
+
+/* ---------- Outlines and hover glow ---------- */
+/* --line is the outline color, and the glow color on hover */
+.outlined { position: relative; z-index: 0; }
+.outline { padding: inherit; color: var(--line); }
+.outlined:hover { filter: drop-shadow(0 0 0.4rem var(--line)) drop-shadow(0 0 1.2rem var(--line)); }
+
+.recipe h1 { --line: #ff3232; }
+.subtitle { --line: #ff4c4f; }
+.recipe h2, .recipe h3 { --line: #840cc1; }
+.intro, .step, li { --line: #eaff52; }
+
+h1 .outline { -webkit-text-stroke: 1.2rem #ff3232; }
+.subtitle .outline { -webkit-text-stroke: 0.6rem #ff4c4f; }
+.intro .outline { -webkit-text-stroke: 0.4rem #eaff52; }
+h2 .outline { -webkit-text-stroke: 0.8rem #840cc1; }
+h3 .outline { -webkit-text-stroke: 0.6rem #840cc1; }
+li .outline { -webkit-text-stroke: 0.4rem #eaff52; }
+.step .outline { -webkit-text-stroke: 0.6rem #eaff52; }
+
+/* ---------- Text ---------- */
+h1, h2, h3 { color: #eaff52; line-height: 0.81; white-space: nowrap; }
+h1 { font-size: 6.4rem; }
+h1 b { position: absolute; left: 72.5rem; top: 0.3rem; font-size: 4.8rem; font-weight: 500; line-height: 1.1; }
+h2 { font-size: 3.6rem; }
+h3 { font-size: 2.4rem; }
+
+.recipe .subtitle, .recipe .intro { font-family: "NType 82", serif; font-size: 3.6rem; font-weight: 400; line-height: 3.2rem; }
+.subtitle { color: #eaff52; }
+.intro { color: #8644e3; }
+
+.recipe .step { padding-left: 4.7rem; color: #840cc1; font-size: 3.2rem; font-weight: 400; line-height: 3.4rem; }
+.step i { position: absolute; left: 1rem; font-style: normal; }
+
+/* ---------- Ingredients ---------- */
+li { position: absolute; left: 0; color: #840cc1; font-size: 3.2rem; line-height: 0.81; }
+.amount, .name, small { position: absolute; white-space: nowrap; }
+.amount { left: 103.3rem; width: 4.7rem; text-align: center; }
+.single { left: 102.5rem; }
+.name { left: 110.8rem; }
+small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weight: 400; white-space: normal; }
+.frying { left: 125.7rem; top: 1.1rem; }
+.unit { left: 108rem; top: 1rem; width: auto; white-space: normal; }
+.tsp { margin-left: 0.4em; }
+
+/* ---------- Side tabs ---------- */
+.tabs { width: 4.3rem; color: #8644e3; font-size: 2.4rem; font-weight: 500; line-height: 1; }
+.tabs span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: #f980ff;
+  border: 0.3rem solid #8644e3;
+  border-radius: 2.1rem;
+}
+.tab-name { height: 24rem; margin-bottom: 1.4rem; writing-mode: vertical-rl; transform: rotate(180deg); }
+.tab-stars { flex-direction: column; padding: 0.4rem 0; }
+.tabs b { font-size: 2.1rem; font-weight: 500; line-height: 2.75rem; }
+.tabs .on { color: #c4ff9c; }
+#tabs3 .on { color: #eaff52; }
+
+/* ---------- Desktop: where everything sits, measured from the top of the green area ---------- */
+@media (min-width: 760.02px) {
+  .recipe > * { position: absolute; }
+
+  h1 { left: 3.3rem; top: 67.2rem; }
+  .subtitle { left: 5rem; top: 57.8rem; width: 30.3rem; }
+  .intro { left: 12.9rem; top: 2.6rem; width: 62.9rem; }
+  .photo { left: 45.9rem; top: 20.7rem; width: 54.1rem; }
+
+  #tabs1 { left: 3rem; top: 3rem; }
+  #tabs2 { left: 3.3rem; top: 83.8rem; }
+  #tabs3 { left: 4.3rem; top: 169.7rem; }
+
+  h2 { left: 107.5rem; top: 2.6rem; }
+  h3 { left: 107.5rem; top: 22.2rem; }
+  ul { left: 0; top: 0; }
+  .main li:nth-child(1) { top: 8.8rem; }
+  .main li:nth-child(2) { top: 12.2rem; }
+  .main li:nth-child(3) { top: 15.6rem; }
+  .paste li:nth-child(1) { top: 27.2rem; }
+  .paste li:nth-child(2) { top: 34.8rem; }
+  .paste li:nth-child(3) { top: 43.4rem; }
+  .paste li:nth-child(4) { top: 52.2rem; }
+  .paste li:nth-child(5) { top: 60rem; }
+  .paste li:nth-child(6) { top: 66.9rem; }
+  .paste li:nth-child(7) { top: 71rem; }
+
+  /* a few names sit slightly further right */
+  .paste li:nth-child(3) .name, .paste li:nth-child(3) small,
+  .paste li:nth-child(4) .name, .paste li:nth-child(4) small,
+  .paste li:nth-child(5) .name, .paste li:nth-child(5) small { left: 111.1rem; }
+  .paste li:nth-child(6) .name { left: 112.2rem; }
+  .paste li:nth-child(7) .name { left: 112.4rem; }
+
+  #step1 { left: 11.1rem; top: 83.8rem; width: 44rem; }
+  #step2 { left: 66.1rem; top: 83.9rem; width: 73.5rem; }
+  #step3 { left: 24.7rem; top: 216.6rem; width: 48.2rem; }
+  #step4 { left: 84.2rem; top: 173.4rem; width: 48.2rem; }
+  #cut { left: 7.1rem; top: 112.8rem; width: 59.1rem; }
+  #pan { left: 69.6rem; top: 124.3rem; width: 74.4rem; }
+  #blender { left: 17.6rem; top: 151rem; width: 50.2rem; }
+  #plate { left: 77.4rem; top: 199.4rem; width: 61.9rem; }
+}
+
+/* ---------- Phone: one column ---------- */
+@media (max-width: 760px) {
+  html { font-size: calc(100vw / 66); }
+  header { zoom: 1.32; }
+  .logo { height: auto; }
+  .recipe { display: flex; flex-direction: column; gap: 3.2rem; height: auto; padding: 4rem; }
+  .tabs { display: none; }
+  h1 { white-space: normal; }
+  .recipe h1 { line-height: 0.95; }
+  h1 b { position: static; }
+  .photo, .drawing { width: 100%; }
+
+  li { position: relative; padding-left: 12rem; margin-bottom: 1.8rem; line-height: 1; }
+  .amount { left: 0; width: auto; }
+  .name, small, .frying { position: relative; left: 0; top: 0; display: block; width: fit-content; }
+  small { font-size: 13px; }
+  .unit { position: absolute; left: 5.2rem; top: auto; bottom: 0; }
+}

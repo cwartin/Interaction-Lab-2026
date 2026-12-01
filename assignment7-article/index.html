@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="slides.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a class="pill" href="index.html">HOME</a>
+    <span class="star" aria-hidden="true">★</span>
+    <span class="star right" aria-hidden="true">★</span>
+    <a class="pill wide" href="https://www.t-i-n-y.com/">SPOONS &amp; TINY STUDIO</a>
+  </header>
+
+  <h1 class="logo">
+    <img src="assets/pedas-logo.png" alt="Pedas">
+    <!-- the logo's outline from Figma: catches the hover and draws the red glow -->
+    <svg viewBox="0 0 1440 572" aria-hidden="true"><path transform="translate(106 139)" d="M266.8 205.8 251.8 186.5 218.7 183 186.1 183 176.4 168.2 122.4 165 90.9 155.7 65.6 143.8 51 152.5 32.5 155.7 8.2 194.2 0 225 51 252 65.6 273.2 56.8 306 101.5 323.3 128.8 349.9 195.4 380.5 281.9 384.6 375.2 356.7 452 301.8 438.4 252 491.9 252 519.6 283.5 519.6 323.3 588.1 306 639.7 306 708.2 337.1 815.6 337.1 850.1 323.3 1064.5 337.1 1139.4 323.3 1238 273.2 1248.7 243.7 1270.1 225 1270.1 202.6 1294 155.7 1248.7 106.2 1206 129 1139.4 152.5 1064.5 152.5 1002.3 129 952.7 155.7 937.6 165 937.6 117.8 899.2 61 815.6 61 732 61 669.8 25.6 607.6 8.6 452 0 266.8 8.6 218.7 35.6 218.7 89.2 232.3 106.2 266.8 117.8 345.6 129 356.7 175.6 295.3 231.3Z"/></svg>
+  </h1>
+
+  <main class="home">
+    <!-- Replace each #placeholder with a real page, e.g. href="pretext.html".
+         &nbsp; is a fixed space: it nudges that line left, as in Figma. -->
+    <nav class="tiles">
+      <a class="tile pretext" href="#pretext"><span>1<br>Pretext</span></a>
+      <a class="tile notes" href="#authors-notes"><span>2<br>Author’s<br>Notes</span></a>
+      <a class="tile warteg" href="#wtf-is-warteg"><span>3<br>WTF is&nbsp;<br>Warteg</span></a>
+
+      <a class="tile resep1" href="terong-balado.html"><span>Resep #1<br>Terong&nbsp;<br>Balado</span></a>
+      <a class="tile sambal" href="#sambal"><span>4<br>Sambal!</span></a>
+      <a class="tile resep2" href="#gulai-kol"><span>Resep #2<br>Gulai<br>Kol</span></a>
+
+      <a class="tile resep3" href="#orek-tempe"><span>Resep #3<br>Orek<br>Tempe</span></a>
+      <a class="tile street" href="#indonesian-street-food"><span>5<br>Indonesian<br>Street&nbsp;<br>Food</span></a>
+      <a class="tile resep4" href="#sate-jamur-maranggi"><span>Resep #4<br>Sate<br>Jamur<br>Maranggi</span></a>
+
+      <a class="tile resep5" href="#asinan-bumbu-kacang"><span>Resep #5<br>Asinan<br>Bumbu<br>Kacang</span></a>
+      <div class="tile pots" role="img" aria-label="Pots of food in a warteg window"></div>
+      <a class="tile bonus" href="#jantung-pisang-sambal-matah"><span>*BONUS<br>Jantung<br>Pisang<br>Sambal<br>Matah</span></a>
+    </nav>
+
+    <div class="panel">
+      <div class="slides" tabindex="0" role="group" aria-label="Scroll for more">
+        <p class="chili"><span>With<br>
+          every&nbsp;<br>
+          plate,&nbsp;&nbsp;<br>
+          you will&nbsp;&nbsp;&nbsp;<br>
+          <em>immerse</em>&nbsp;&nbsp;&nbsp;&nbsp;<br>
+          yourself in an&nbsp;&nbsp;&nbsp;<br>
+          experience like no&nbsp;<br>
+          other that will leave&nbsp;&nbsp;&nbsp;<br>
+          your taste buds<br>
+          begging<br>
+          for more.</span></p>
+        <div class="plate"><img src="assets/sambal-text.svg" alt="Sambal is something Indonesians can't dine without: it's the soul of the Indonesian dinner table."></div>
+      </div>
+      <div class="buttons">
+        <button id="show-chili" class="on" aria-label="Show chili slide" aria-current="true">★</button>
+        <button id="show-sambal" aria-label="Show sambal slide" aria-current="false">★</button>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
