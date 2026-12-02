@@ -1,4 +1,3 @@
-/* Recipe page. The header, logo and phone header come from style.css. 1rem = 10 Figma pixels. */
 @font-face { font-family: "NType 82"; src: url(fonts/NType82-Regular.otf); }
 
 .logo { height: 61.2rem; }
@@ -13,8 +12,6 @@
 .recipe h1, .recipe h2, .recipe h3, .recipe p, .recipe ul { margin: 0; padding: 0; list-style: none; font-weight: 500; }
 .photo { z-index: -1; }
 
-/* ---------- Outlines and hover glow ---------- */
-/* --line is the outline color, and the glow color on hover */
 .outlined { position: relative; z-index: 0; }
 .outline { padding: inherit; color: var(--line); }
 .outlined:hover { filter: drop-shadow(0 0 0.4rem var(--line)) drop-shadow(0 0 1.2rem var(--line)); }
@@ -32,7 +29,6 @@ h3 .outline { -webkit-text-stroke: 0.6rem #840cc1; }
 li .outline { -webkit-text-stroke: 0.4rem #eaff52; }
 .step .outline { -webkit-text-stroke: 0.6rem #eaff52; }
 
-/* ---------- Text ---------- */
 h1, h2, h3 { color: #eaff52; line-height: 0.81; white-space: nowrap; }
 h1 { font-size: 6.4rem; }
 h1 b { position: absolute; left: 72.5rem; top: 0.3rem; font-size: 4.8rem; font-weight: 500; line-height: 1.1; }
@@ -46,7 +42,6 @@ h3 { font-size: 2.4rem; }
 .recipe .step { padding-left: 4.7rem; color: #840cc1; font-size: 3.2rem; font-weight: 400; line-height: 3.4rem; }
 .step i { position: absolute; left: 1rem; font-style: normal; }
 
-/* ---------- Ingredients ---------- */
 li { position: absolute; left: 0; color: #840cc1; font-size: 3.2rem; line-height: 0.81; }
 .amount, .name, small { position: absolute; white-space: nowrap; }
 .amount { left: 103.3rem; width: 4.7rem; text-align: center; }
@@ -57,7 +52,6 @@ small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weigh
 .unit { left: 108rem; top: 1rem; width: auto; white-space: normal; }
 .tsp { margin-left: 0.4em; }
 
-/* ---------- Side tabs ---------- */
 .tabs { width: 4.3rem; color: #8644e3; font-size: 2.4rem; font-weight: 500; line-height: 1; }
 .tabs span {
   display: flex;
@@ -74,7 +68,6 @@ small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weigh
 .tabs .on { color: #c4ff9c; }
 #tabs3 .on { color: #eaff52; }
 
-/* ---------- Desktop: where everything sits, measured from the top of the green area ---------- */
 @media (min-width: 760.02px) {
   .recipe > * { position: absolute; }
 
@@ -118,21 +111,4 @@ small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weigh
   #plate { left: 77.4rem; top: 199.4rem; width: 61.9rem; }
 }
 
-/* ---------- Phone: one column ---------- */
-@media (max-width: 760px) {
-  html { font-size: calc(100vw / 66); }
-  header { zoom: 1.32; }
-  .logo { height: auto; }
-  .recipe { display: flex; flex-direction: column; gap: 3.2rem; height: auto; padding: 4rem; }
-  .tabs { display: none; }
-  h1 { white-space: normal; }
-  .recipe h1 { line-height: 0.95; }
-  h1 b { position: static; }
-  .photo, .drawing { width: 100%; }
 
-  li { position: relative; padding-left: 12rem; margin-bottom: 1.8rem; line-height: 1; }
-  .amount { left: 0; width: auto; }
-  .name, small, .frying { position: relative; left: 0; top: 0; display: block; width: fit-content; }
-  small { font-size: 13px; }
-  .unit { position: absolute; left: 5.2rem; top: auto; bottom: 0; }
-}
