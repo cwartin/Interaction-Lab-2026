@@ -1,49 +1,59 @@
+/* Layout was designed on a 1512px-wide screen. All sizes are in vw
+   (1vw = 15.12px at 1512px) so every page scales to fit any window width. */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
 .rectangle-1 {
     background: #263fff;
-    width: 1920px;
-    height: 1024px;
+    width: 100%;
+    height: 67.7249vw;
+    min-height: 100vh;
     position: absolute;
-    left: 0px;
-    top: 0px;
+    left: 0;
+    top: 0;
 }
 
 .conversations-with-calista1 {
     color: #8affce;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 60px;
-    top: 29px;
-    width: 304px;
+    left: 3.9683vw;
+    top: 1.918vw;
+    width: 20.1058vw;
 }
 
 .from-the-perspectives-of-chinese-indonesians1 {
     color: #8affce;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 1000px;
-    top: 29px;
+    left: 66.1376vw;
+    top: 1.918vw;
 }
 
 .please-describe-what-feels-like-home-to-you {
     text-align: left;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 120px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 7.9365vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 40px;
-    top: 200px;
-    width: 1354px;
-    height: 637px;
+    left: 2.6455vw;
+    top: 13.2275vw;
+    width: 89.5503vw;
+    height: 42.1296vw;
 }
 
 .please-describe-what-feels-like-home-to-you-span {
@@ -55,36 +65,37 @@
 }
 
 .vector-1 {
-    width: 314px;
-    height: 22px;
+    width: 20.7672vw;
+    height: 1.455vw;
     position: absolute;
-    left: 40px;
-    top: 550px;
+    left: 2.6455vw;
+    top: 36.3757vw;
     overflow: visible;
 }
 
 /* People Page */
 
 .rectangle-1 {
-    width: 1938px;
-    height: 1101px;
+    width: 100%;
+    height: 72.8175vw;
+    min-height: 100vh;
     position: absolute;
-    left: 0px;
-    top: 0px;
+    left: 0;
+    top: 0;
     overflow: visible;
 }
 
 .hear-from-kathy {
     text-align: left;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 120px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 7.9365vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 60px;
-    top: 200px;
-    width: 862px;
+    left: 3.9683vw;
+    top: 13.2275vw;
+    width: 57.0106vw;
 }
 
 .hear-from-kathy-span {
@@ -97,15 +108,15 @@
 
 .hear-from-brandon {
     text-align: left;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 120px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 7.9365vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 60px;
-    top: 350px;
-    width: 1034px;
+    left: 3.9683vw;
+    top: 23.1481vw;
+    width: 68.3862vw;
 }
 
 .hear-from-brandon-span {
@@ -119,26 +130,26 @@
 .conversations-with-calista2 {
     color: #02005f;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 60px;
-    top: 29px;
-    width: 304px;
+    left: 3.9683vw;
+    top: 1.918vw;
+    width: 20.1058vw;
 }
 
 .from-the-perspectives-of-chinese-indonesians2 {
     color: #02005f;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 1000px;
-    top: 29px;
+    left: 66.1376vw;
+    top: 1.918vw;
 }
 
 /* kathy interview */
@@ -146,43 +157,43 @@
 
 .kathybg {
     background: #E6D3FF;
-    height: 2781px;
+    height: 183.929vw;
     position: relative;
     overflow: hidden;
 }
 
 .rectangle-2 {
-    width: 1920px;
-    height: 2781px;
+    width: 100%;
+    height: 183.929vw;
     position: absolute;
-    left: 0px;
-    top: 0px;
+    left: 0;
+    top: 0;
     overflow: visible;
 }
 
 .conversations-with-calista3 {
     color: #4a0d5f;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 89px;
-    top: 29px;
-    width: 304px;
+    left: 5.8862vw;
+    top: 1.918vw;
+    width: 20.1058vw;
 }
 
 .from-the-perspectives-of-chinese-indonesians3 {
     color: #4a0d5f;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 1000px;
-    top: 29px;
+    left: 66.1376vw;
+    top: 1.918vw;
 }
 
 .group-2 {
@@ -192,24 +203,24 @@
 
 .rectangle-3 {
     background: #4a0d5f;
-    width: 307px;
-    height: 82px;
+    width: 20.3042vw;
+    height: 5.4233vw;
     position: absolute;
-    left: 500px;
-    top: 285px;
+    left: 33.0688vw;
+    top: 18.8492vw;
 }
 
 .please-describe-what-feels-like-home-to-you2 {
     text-align: center;
-    font-family: 'FacultyGlyphic-Regular', sans-serif;
-    font-size: 120px;
+    font-family: 'Faculty Glyphic', sans-serif;
+    font-size: 7.9365vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 80px;
-    top: 135px;
-    width: 1354px;
+    left: 5.291vw;
+    top: 8.9286vw;
+    width: 89.5503vw;
 }
 
 .please-describe-what-feels-like-home-to-you-span3 {
@@ -221,63 +232,63 @@
 }
 
 .kathy {
-    width: 318px;
-    height: 317px;
+    width: 21.0317vw;
+    height: 20.9656vw;
     position: absolute;
-    left: 150px;
-    top: 472px;
+    left: 9.9206vw;
+    top: 31.2169vw;
     object-fit: cover;
     aspect-ratio: 318/317;
 }
 
 .rectangle-4 {
     background: #ff9bf2;
-    width: 54px;
-    height: 128px;
+    width: 3.5714vw;
+    height: 8.4656vw;
     position: absolute;
-    left: 205px;
-    top: 1003px;
+    left: 13.5582vw;
+    top: 66.336vw;
 }
 
 .k-h {
     color: #4f0071;
     text-align: center;
-    font-family: 'FacultyGlyphic-Regular', sans-serif;
-    font-size: 64px;
+    font-family: 'Faculty Glyphic', sans-serif;
+    font-size: 4.2328vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 197px;
-    top: 503px;
+    left: 13.0291vw;
+    top: 33.2672vw;
 }
 
 .textbox1 {
     color: #4f0071;
     text-align: right;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 30px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.9841vw;
     line-height: 96%;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 107px;
-    top: 424px;
-    width: 1300px;
+    left: 7.0767vw;
+    top: 28.0423vw;
+    width: 85.9788vw;
 }
 
 .textbox2 {
     color: #4f0071;
     text-align: left;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 30px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.9841vw;
     line-height: 96%;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 127px;
-    top: 1000px;
-    width: 1006px;
+    left: 8.3995vw;
+    top: 66.1376vw;
+    width: 66.5344vw;
 }
 
 /* Brandon Page */
@@ -289,43 +300,43 @@
 
 .brandon {
     background: #b50000;
-    height: 4471px;
+    height: 295.701vw;
     position: relative;
     overflow: hidden;
 }
 
 .rectangle-2 {
-    width: 1920px;
-    height: 4471px;
+    width: 100%;
+    height: 295.701vw;
     position: absolute;
-    left: 0px;
-    top: 0px;
+    left: 0;
+    top: 0;
     overflow: visible;
 }
 
 .conversations-with-calista4 {
     color: #ff9bf2;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 40px;
-    top: 29px;
-    width: 304px;
+    left: 2.6455vw;
+    top: 1.918vw;
+    width: 20.1058vw;
 }
 
 .from-the-perspectives-of-chinese-indonesians4 {
     color: #ff9bf2;
     text-align: left;
-    font-family: 'InclusiveSans-Regular', sans-serif;
-    font-size: 24px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 1.5873vw;
     letter-spacing: -0.06em;
     font-weight: 400;
     position: absolute;
-    left: 926px;
-    top: 29px;
+    left: 61.2434vw;
+    top: 1.918vw;
 }
 
 .group-1 {
@@ -335,30 +346,30 @@
 
 .rectangle-3 {
     background: #cc003d;
-    width: 307px;
-    height: 82px;
+    width: 20.3042vw;
+    height: 5.4233vw;
     position: absolute;
-    left: 500px;
-    top: 280px;
+    left: 33.0688vw;
+    top: 18.5185vw;
 }
 
 .group-2 {
-    width: 1354px;
-    height: 360px;
+    width: 89.5503vw;
+    height: 23.8095vw;
     position: static;
 }
 
 .please-describe-what-feels-like-home-to-you3 {
     text-align: center;
-    font-family: 'FragmentMono-Regular', sans-serif;
-    font-size: 120px;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 7.9365vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 100px;
-    top: 118px;
-    width: 1354px;
+    left: 6.6138vw;
+    top: 7.8042vw;
+    width: 89.5503vw;
 }
 
 .please-describe-what-feels-like-home-to-you-span5 {
@@ -370,122 +381,122 @@
 }
 
 .bchupic {
-    width: 304px;
-    height: 228px;
+    width: 20.1058vw;
+    height: 15.0794vw;
     position: absolute;
-    left: 201px;
-    top: 400px;
+    left: 13.2937vw;
+    top: 26.455vw;
     object-fit: cover;
     aspect-ratio: 4/3;
 }
 
 .rectangle-4 {
     background: #ffcacb;
-    width: 80px;
-    height: 128px;
+    width: 5.291vw;
+    height: 8.4656vw;
     position: absolute;
-    left: 190px;
-    top: 430px;
+    left: 12.5661vw;
+    top: 28.4392vw;
 }
 
 .b-c {
     color: #860004;
     text-align: center;
-    font-family: 'FragmentMono-Regular', sans-serif;
-    font-size: 64px;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 4.2328vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 206px;
-    top: 430px;
+    left: 13.6243vw;
+    top: 28.4392vw;
 }
 
 .bctext1 {
     color: #ffffff;
     text-align: justified;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 18px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.1905vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 100px;
-    top: 722px;
-    width: 652px;
-    height: 1101px;
+    left: 6.6138vw;
+    top: 47.7513vw;
+    width: 43.1217vw;
+    height: 72.8175vw;
 }
 
 .bctext2 {
     color: #ffffff;
     text-align: justified;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 18px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.1905vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 100px;
-    top: 1600px;
-    width: 652px;
-    height: 1101px;
+    left: 6.6138vw;
+    top: 105.82vw;
+    width: 43.1217vw;
+    height: 72.8175vw;
 }
 
 .bctext3 {
     color: #ffffff;
     text-align: justified;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 18px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.1905vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 800px;
-    top: 680px;
-    width: 696px;
-    height: 1101px;
+    left: 52.9101vw;
+    top: 44.9735vw;
+    width: 46.0317vw;
+    height: 72.8175vw;
 }
 
 .bctext4 {
     color: #ffffff;
     text-align: justified;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 18px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.1905vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 800px;
-    top: 1200px;
-    width: 696px;
-    height: 1101px;
+    left: 52.9101vw;
+    top: 79.3651vw;
+    width: 46.0317vw;
+    height: 72.8175vw;
 }
 
 .bctext5 {
     color: #ffffff;
     text-align: justified;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 18px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.1905vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 800px;
-    top: 1600px;
-    width: 696px;
-    height: 1101px;
+    left: 52.9101vw;
+    top: 105.82vw;
+    width: 46.0317vw;
+    height: 72.8175vw;
 }
 
 .bctext6 {
     color: #ffffff;
     text-align: justified;
-    font-family: 'FunnelDisplay-Regular', sans-serif;
-    font-size: 18px;
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 1.1905vw;
     line-height: 100%;
     letter-spacing: -0.04em;
     font-weight: 400;
     position: absolute;
-    left: 100px;
-    top: 1100px;
-    width: 652px;
+    left: 6.6138vw;
+    top: 72.7513vw;
+    width: 43.1217vw;
 }
