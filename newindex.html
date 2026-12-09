@@ -121,13 +121,13 @@
 
         .sky path {
             fill: none;
-            stroke: var(--fg);
+            stroke: var(--sky-ink);
             stroke-width: 1px;
             vector-effect: non-scaling-stroke;
         }
 
         .sky circle {
-            fill: var(--fg);
+            fill: var(--sky-ink);
         }
 
         /* one button per star, centred on the matching dot of the drawing */
@@ -152,7 +152,7 @@
             width: var(--dot);
             height: var(--dot);
             border-radius: 50%;
-            background: var(--fg);
+            background: var(--sky-ink);
             transform: translate(-50%, -50%);
             /* gentle twinkle so the sky never sits completely still */
             animation: twinkle var(--t, 4s) ease-in-out var(--d, 0s) infinite;
@@ -253,6 +253,12 @@
         }
 
         /* ---------- narrow / portrait screens ---------- */
+        /* squarer screens (4:3 / 5:4 projectors): shrink the clover a little so it clears the preview */
+        @media (max-aspect-ratio: 3/2) and (min-width: 1001px) {
+            :root { --sky-w: min(50vw, 81vh); }
+            .sky { left: 41%; }
+        }
+
         @media (max-width: 1000px) {
             :root {
                 --sky-w: min(92vw, 66vh);
@@ -283,6 +289,85 @@
             }
         }
 
+
+        /* ---------- loading screen: a battery that charges as the page loads ---------- */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: 18px;
+            background: var(--bg);
+            transition: opacity .6s ease, visibility .6s;
+        }
+
+        .loader.is-done {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .battery {
+            position: relative;
+            display: flex;
+            gap: 5px;
+            width: clamp(180px, 18vw, 260px);
+            height: clamp(70px, 7vw, 100px);
+            padding: 7px;
+            border: 3px solid var(--fg);
+            border-radius: 14px;
+        }
+
+        /* the little nub on the right */
+        .battery::after {
+            content: "";
+            position: absolute;
+            right: -14px;
+            top: 50%;
+            width: 8px;
+            height: 38%;
+            transform: translateY(-50%);
+            background: var(--fg);
+            border-radius: 0 5px 5px 0;
+        }
+
+        .battery i {
+            flex: 1;
+            border-radius: 4px;
+            background: var(--fg);
+            opacity: .08;
+            transition: opacity .25s ease, box-shadow .25s ease;
+        }
+
+        .battery i.on {
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(255, 255, 255, .55);
+        }
+
+        /* while charging, the next empty cell pulses */
+        .battery i.next {
+            animation: cell 0.8s ease-in-out infinite;
+        }
+
+        @keyframes cell {
+            50% { opacity: .35; }
+        }
+
+        .loader__pct {
+            font-size: clamp(16px, 1.67vw, 24px);
+            letter-spacing: -0.06em;
+        }
+
+        /* the clover blurs while the mouse is moving (amount set from JS) */
+        /* ...and turns teal with a teal glow as it blurs (--move-amt goes 0 → 1 with mouse speed) */
+        .sky__inner {
+            --teal: #00c2b2;
+            --sky-ink: color-mix(in srgb, var(--teal) calc(var(--move-amt, 0) * 100%), var(--fg));
+            filter: blur(var(--move-blur, 0px))
+                drop-shadow(0 0 calc(var(--move-amt, 0) * 10px) color-mix(in srgb, var(--teal) calc(var(--move-amt, 0) * 90%), transparent));
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .star::before,
             .sky__inner {
@@ -297,6 +382,10 @@
 </head>
 
 <body>
+    <div class="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="battery"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="loader__pct">0%</p>
+    </div>
     <header class="meta">
         <span>[Calista Wartin]</span>
         <span aria-hidden="true">✶</span>
@@ -535,6 +624,87 @@
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape' && pinned) unpin();
         });
+
+        // ---------- loading screen ----------
+        // counts the fonts, the page itself and the 7 preview images (preloading them also makes hovering instant)
+        (function () {
+            const loader = document.querySelector('.loader');
+            const cells = loader.querySelectorAll('.battery i');
+            const pct = loader.querySelector('.loader__pct');
+            const tasks = [];
+
+            assignments.forEach(a => tasks.push(new Promise(done => {
+                const img = new Image();
+                img.onload = img.onerror = done;
+                img.src = a.img;
+            })));
+            tasks.push(document.fonts ? document.fonts.ready : Promise.resolve());
+            tasks.push(new Promise(done => document.readyState === 'complete' ? done() : addEventListener('load', done)));
+
+            let loaded = 0, shown = 0, last = performance.now(), finished = false;
+            tasks.forEach(t => t.then(() => loaded++));
+
+            const start = performance.now();
+            const MIN_TIME = 1400;   // ms: keeps the battery visible even when everything is cached
+            const MAX_TIME = 8000;   // ms: give up waiting on anything slow and show the page anyway
+
+            function tick(now) {
+                if (finished) return;
+                const dt = now - last; last = now;
+                const elapsed = now - start;
+                // never fill faster than MIN_TIME allows, never past what has actually loaded
+                const real = elapsed > MAX_TIME ? 1 : loaded / tasks.length;
+                const goal = Math.min(real, Math.min(1, elapsed / MIN_TIME));
+                shown += (goal - shown) * (1 - Math.exp(-dt / 120));
+                if (goal === 1 && shown > 0.99) shown = 1;
+
+                const lit = Math.round(shown * cells.length);
+                cells.forEach((c, i) => {
+                    c.classList.toggle('on', i < lit);
+                    c.classList.toggle('next', i === lit && shown < 1);
+                });
+                const value = Math.round(shown * 100);
+                pct.textContent = value + '%';
+                loader.setAttribute('aria-valuenow', value);
+
+                if (shown < 1) requestAnimationFrame(tick);
+                else {
+                    finished = true;
+                    setTimeout(() => loader.classList.add('is-done'), 250);
+                }
+            }
+            requestAnimationFrame(tick);
+        })();
+
+        // ---------- clover blurs while the mouse moves ----------
+        (function () {
+            let target = 0, blur = 0, lastX = null, lastY = null, lastT = 0, running = false;
+            const MAX_BLUR = 6;   // px at full speed
+
+            addEventListener('pointermove', e => {
+                const now = performance.now();
+                if (lastX !== null) {
+                    const dt = Math.max(16, now - lastT);
+                    const speed = Math.hypot(e.clientX - lastX, e.clientY - lastY) / dt;   // px per ms
+                    target = Math.min(MAX_BLUR, speed * 2.5);
+                }
+                lastX = e.clientX; lastY = e.clientY; lastT = now;
+                if (!running) { running = true; requestAnimationFrame(step); }
+            }, { passive: true });
+
+            function step() {
+                target *= 0.88;                    // fades back to sharp once the mouse stops
+                blur += (target - blur) * 0.2;
+                skyInner.style.setProperty('--move-blur', blur.toFixed(2) + 'px');
+                skyInner.style.setProperty('--move-amt', Math.min(1, blur / (MAX_BLUR * 0.6)).toFixed(3));
+                if (blur > 0.02 || target > 0.02) requestAnimationFrame(step);
+                else {
+                    skyInner.style.setProperty('--move-blur', '0px');
+                    skyInner.style.setProperty('--move-amt', '0');
+                    running = false;
+                }
+            }
+        })();
     </script>
     <script src="home-assets/trail.js" defer></script>
 </body>

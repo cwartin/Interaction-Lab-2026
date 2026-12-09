@@ -4,8 +4,8 @@
 .recipe {
   position: relative;
   z-index: 0;
-  height: 277.5rem;
-  overflow: hidden;
+  height: 301.2rem;
+  overflow: clip; /* clip (not hidden) so the capsule can be sticky */
   background: radial-gradient(50% 50%, #ff6ac6 20.2%, #54ffa4);
 }
 .recipe * { letter-spacing: -0.02em; }
@@ -16,12 +16,13 @@
 .outline { padding: inherit; color: var(--line); }
 .outlined:hover { filter: drop-shadow(0 0 0.4rem var(--line)) drop-shadow(0 0 1.2rem var(--line)); }
 
-.recipe h1 { --line: #ff3232; }
+.recipe h1, .done { --line: #ff3232; }
 .subtitle { --line: #ff4c4f; }
 .recipe h2, .recipe h3 { --line: #840cc1; }
 .intro, .step, li { --line: #eaff52; }
 
 h1 .outline { -webkit-text-stroke: 1.2rem #ff3232; }
+.done .outline { -webkit-text-stroke: 1.6rem #ff3232; }
 .subtitle .outline { -webkit-text-stroke: 0.6rem #ff4c4f; }
 .intro .outline { -webkit-text-stroke: 0.4rem #eaff52; }
 h2 .outline { -webkit-text-stroke: 0.8rem #840cc1; }
@@ -31,6 +32,9 @@ li .outline { -webkit-text-stroke: 0.4rem #eaff52; }
 
 h1, h2, h3 { color: #eaff52; line-height: 0.81; white-space: nowrap; }
 h1 { font-size: 6.4rem; }
+
+/* closing line: Helvetica Neue Medium 100 / 0.81, yellow with a thick red outline */
+.recipe .done { color: #eaff52; font-size: 6.4rem; font-weight: 500; line-height: 0.81; white-space: nowrap; }
 h1 b { position: absolute; left: 72.5rem; top: 0.3rem; font-size: 4.8rem; font-weight: 500; line-height: 1.1; }
 h2 { font-size: 3.6rem; }
 h3 { font-size: 2.4rem; }
@@ -64,9 +68,11 @@ small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weigh
 }
 .tab-name { height: 24rem; margin-bottom: 1.4rem; writing-mode: vertical-rl; transform: rotate(180deg); }
 .tab-stars { flex-direction: column; padding: 0.4rem 0; }
-.tabs b { font-size: 2.1rem; font-weight: 500; line-height: 2.75rem; }
+.tabs b { font-size: 2.1rem; font-weight: 500; line-height: 2.75rem; transition: color .35s ease; }
 .tabs .on { color: #c4ff9c; }
-#tabs3 .on { color: #eaff52; }
+
+/* the capsule sticks to the top of the screen while the recipe scrolls past */
+.tab-track .tabs { position: sticky; top: 3rem; }
 
 @media (min-width: 760.02px) {
   .recipe > * { position: absolute; }
@@ -76,9 +82,7 @@ small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weigh
   .intro { left: 12.9rem; top: 2.6rem; width: 62.9rem; }
   .photo { left: 45.9rem; top: 20.7rem; width: 54.1rem; }
 
-  #tabs1 { left: 3rem; top: 3rem; }
-  #tabs2 { left: 3.3rem; top: 83.8rem; }
-  #tabs3 { left: 4.3rem; top: 169.7rem; }
+  .tab-track { left: 3rem; top: 3rem; bottom: 3rem; }
 
   h2 { left: 107.5rem; top: 2.6rem; }
   h3 { left: 107.5rem; top: 22.2rem; }
@@ -103,12 +107,13 @@ small { left: 110.8rem; top: 3.3rem; width: 30.4rem; font-size: 2rem; font-weigh
 
   #step1 { left: 11.1rem; top: 83.8rem; width: 44rem; }
   #step2 { left: 66.1rem; top: 83.9rem; width: 73.5rem; }
-  #step3 { left: 24.7rem; top: 216.6rem; width: 48.2rem; }
-  #step4 { left: 84.2rem; top: 173.4rem; width: 48.2rem; }
+  #step3 { left: 72.1rem; top: 174.3rem; width: 48.2rem; }
+  #step4 { left: 19.1rem; top: 229.3rem; width: 48.2rem; }
   #cut { left: 7.1rem; top: 112.8rem; width: 59.1rem; }
   #pan { left: 69.6rem; top: 124.3rem; width: 74.4rem; }
   #blender { left: 17.6rem; top: 151rem; width: 50.2rem; }
-  #plate { left: 77.4rem; top: 199.4rem; width: 61.9rem; }
+  #plate { left: 69.2rem; top: 232.4rem; width: 61.9rem; }
+  .recipe .done { left: 9.1rem; top: 274.3rem; font-size: 10rem; }
 }
 
 
